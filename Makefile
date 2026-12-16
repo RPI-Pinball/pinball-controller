@@ -5,7 +5,7 @@ OUTDIR:=build
 OBJDIR:=$(OUTDIR)/obj
 
 CXX:=g++
-CFLAGS:=-I$(INCDIR) -Wall -Wextra -Werror -g -lm \
+CFLAGS:=-I$(INCDIR) -Wall -Wextra -Werror -g -lm -lpthread \
 		-DSK_GANESH -DSK_GL -DSK_RELEASE -DNDEBUG \
 		$(GLFW_CFLAGS) $(GLFW_LIBS) \
 		$(SKIA_CFLAGS) $(SKIA_LIBS)
@@ -19,7 +19,7 @@ endif
 _DEPS=
 DEPS=$(patsubst %,$(INCDIR)/%,$(_DEPS))
 
-_USER_OBJ=main.o pinballwindow.o
+_USER_OBJ=main.o pinballwindow.o miniaudio.o
 USER_OBJ=$(patsubst %,$(OBJDIR)/%,$(_USER_OBJ))
 
 USER_EXE=pinball_controller

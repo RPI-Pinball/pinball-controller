@@ -25,7 +25,7 @@
       shellHook = ''
         export SKIA_DIR="${pkgs.skia}"
         export SKIA_LIBS="-L${pkgs.skia}/lib -lskia"
-        export SKIA_CFLAGS="-I${pkgs.skia}/include/skia"
+        export SKIA_CFLAGS="-isystem ${pkgs.skia}/include/skia"
 
         export GLFW_DIR="${pkgs.glfw3}"
         export GLFW_LIBS="-L${pkgs.glfw3}/lib -lglfw"
