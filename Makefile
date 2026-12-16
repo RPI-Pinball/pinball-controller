@@ -5,7 +5,12 @@ OUTDIR:=build
 OBJDIR:=$(OUTDIR)/obj
 
 CXX:=g++
-CFLAGS:=-I$(INCDIR) -Wall -Wextra -Werror -g -lm $(SKIA_CFLAGS) $(SKIA_LIBS)
+CFLAGS:=-I$(INCDIR) -Wall -Wextra -Werror -g -lm \
+		-DSK_GANESH -DSK_VULKAN -DSK_USE_EXTERNAL_VULKAN_HEADERS -DSK_RELEASE -DNDEBUG \
+		$(VULKAN_LIBS) $(VULKAN_CFLAGS) \
+		$(VK_BOOTSTRAP_CFLAGS) $(VK_BOOTSTRAP_LIBS) \
+		$(GLFW_CFLAGS) $(GLFW_LIBS) \
+		$(SKIA_CFLAGS) $(SKIA_LIBS)
 
 ifdef DEF
 USEDEF=-D $(DEF)
@@ -16,7 +21,7 @@ endif
 _DEPS=
 DEPS=$(patsubst %,$(INCDIR)/%,$(_DEPS))
 
-_USER_OBJ=main.o
+_USER_OBJ=main.o pinballwindow.o
 USER_OBJ=$(patsubst %,$(OBJDIR)/%,$(_USER_OBJ))
 
 USER_EXE=pinball_controller
