@@ -1,15 +1,11 @@
 #ifndef __PINBALLWINDOW_H__
 #define __PINBALLWINDOW_H__
 
-#define GLFW_INCLUDE_NONE
-#define GLFW_INCLUDE_VULKAN
-#include <vulkan/vulkan.h>
-#include <vulkan/vulkan_core.h>
-#include <VkBootstrap.h>
 #include <GLFW/glfw3.h>
 #include <core/SkSurface.h>
-#include <gpu/vk/VulkanExtensions.h>
-#include <vector>
+#include <gpu/ganesh/GrDirectContext.h>
+
+typedef int (*CanvasCallback)(SkCanvas*);
 
 class PinballWindow
 {
@@ -19,35 +15,19 @@ public:
     PinballWindow(const PinballWindow&) = delete;
     PinballWindow& operator=(const PinballWindow&) = delete;
 
-    int init(int width, int height); // Returns 1 on error
-    int update(); // Returns 1 on should exit or error
+    int init(int width); // Returns 1 on error
+    int update(CanvasCallback renderFunction); // Returns 1 on should exit or error
 
     bool isInitialized() { return initialized; }
 private:
-    int initSkia();
-    int createSwapchain();
-    void recreateSwapchain();
+    void drawFrame(CanvasCallback renderFunction);
 
-    int width;
-    int height;
-    GLFWwindow *window;
-    VkDevice device;
-    VkQueue graphicsQueue;
-    VkSurfaceKHR surface;
-    uint32_t graphicsQueueFamily = 0;
-    std::vector<const char*> instExts;
-    std::vector<const char*> devExts;
+    int width, height;
+    double time, prevTime;
 
-    std::vector<VkImage> swapchainImages;
-    skgpu::VulkanExtensions skExts;
+    GLFWwindow *window = nullptr;
     sk_sp<GrDirectContext> grContext;
-    VkSemaphore acquireSem = VK_NULL_HANDLE;
-    VkSemaphore renderSem = VK_NULL_HANDLE;
-
-    vkb::Swapchain vkbSwapchain;
-    vkb::Device vkbDevice;
-    vkb::Instance vkbInst;
-
+    sk_sp<SkSurface> surface;
     bool initialized = false;
 };
 

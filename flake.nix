@@ -14,12 +14,9 @@
       packages = [
         pkgs.skia
         pkgs.glfw3
-        pkgs.vulkan-loader
-        pkgs.vulkan-headers
-        pkgs.vulkan-validation-layers
-        pkgs.vulkan-tools-lunarg
-        pkgs.vk-bootstrap
+        pkgs.libglvnd
         pkgs.mesa
+        pkgs.wayland
         pkgs.gcc16
         pkgs.gnumake
         pkgs.bear
@@ -34,16 +31,8 @@
         export GLFW_LIBS="-L${pkgs.glfw3}/lib -lglfw"
         export GLFW_CFLAGS="-I${pkgs.glfw3.dev}/include"
 
-        export VULKAN_LIBS="-L{pkgs.vulkan-loader}/lib -lvulkan"
-        export VULKAN_CFLAGS="-I${pkgs.vulkan-headers}/include"
-
-        export VK_BOOTSTRAP_LIBS="-L${pkgs.vk-bootstrap}/lib -lvk-bootstrap"
-        export VK_BOOTSTRAP_CFLAGS="-I${pkgs.vk-bootstrap}/include"
-
-        export VK_DRIVER_FILES=$(ls ${pkgs.mesa}/share/vulkan/icd.d/*.json | tr '\n' ':')
-        export LD_LIBRARY_PATH=${pkgs.vulkan-loader}/lib:$LD_LIBRARY_PATH
-
-        export VK_LAYER_PATH=$VK_LAYER_PATH:${pkgs.vulkan-tools-lunarg}/share/vulkan/explicit_layer.d
+        export __EGL_VENDOR_LIBRARY_FILENAMES=${pkgs.mesa}/share/glvnd/egl_vendor.d/50_mesa.json
+        export LD_LIBRARY_PATH=${pkgs.libglvnd}/lib:${pkgs.mesa}/lib:${pkgs.wayland}/lib:$LD_LIBRARY_PATH
       '';
     };
   };
